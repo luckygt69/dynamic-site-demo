@@ -1,292 +1,426 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-atmo="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lakshya Gupta — Dynamic Concept Demo</title>
-  <meta name="description" content="Temporary interactive redesign demo for Lakshya Gupta's personal website." />
+  <title>Lakshya Gupta — Late-Night Home &amp; Personal Desk</title>
+  <meta name="description" content="Temporary interactive concept demo combining Lakshya Gupta's personal writing, music, philosophy, JEE 2028 study desk, and personal Guru into one calm home." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <!-- Full-viewport living atmosphere -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <canvas id="bg-canvas" class="atmo-canvas" aria-hidden="true"></canvas>
+  <div class="atmo-lamp" aria-hidden="true"></div>
+  <div id="cursor-halo" class="cursor-halo" aria-hidden="true"></div>
 
-  <header class="nav-wrap">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a href="#top" class="brand">
-        <span class="brand-mark">L</span>
-        <span class="brand-name">Lakshya Gupta</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#studio">Studio</a>
-        <a href="#writing">Writing</a>
-        <a href="#reading">Reading</a>
-        <a href="#about">About</a>
-      </div>
-
-      <div class="nav-actions">
-        <span class="pill-meta" title="Current time in Bareilly, India">
-          <span class="live-dot"></span>
-          <span id="nav-clock">--:-- IST</span>
-        </span>
-
-        <button id="audio-quick-btn" type="button" class="icon-pill" aria-pressed="false">
-          <span id="eq-bars" class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span id="audio-quick-label">Sound</span>
+  <div class="app-layer">
+    <!-- Floating top navigation -->
+    <div class="top-nav-wrap">
+      <nav class="top-nav" aria-label="Rooms">
+        <button type="button" class="brand" data-go="home" aria-label="Go to Home">
+          <span class="brand-mark">L</span>
+          <span class="brand-text">Lakshya</span>
         </button>
 
-        <button id="theme-btn" type="button" class="icon-pill" aria-label="Switch color theme">
-          <span id="theme-icon">☀</span>
-          <span id="theme-label">Light</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="top">
-    <!-- Hero with interactive generative canvas -->
-    <section class="hero-section">
-      <div class="orb orb-a" aria-hidden="true"></div>
-      <div class="orb orb-b" aria-hidden="true"></div>
-
-      <div class="shell">
-        <div class="spot-card hero-stage">
-          <canvas id="hero-canvas" aria-label="Interactive generative background"></canvas>
-          <div class="hero-scrim" aria-hidden="true"></div>
-
-          <div class="hero-top">
-            <span class="badge-demo">
-              <span class="badge-dot"></span>
-              Temporary Demo · Live Site Untouched
-            </span>
-
-            <div class="segmented" role="group" aria-label="Visual field mode">
-              <button type="button" class="seg-btn active" data-mode="harmonics">Harmonics</button>
-              <button type="button" class="seg-btn" data-mode="constellation">Constellation</button>
-              <button type="button" class="seg-btn" data-mode="orbits">Orbits</button>
-            </div>
-          </div>
-
-          <div class="hero-copy">
-            <p class="eyebrow">Bareilly, UP · Class 11 · JEE 2028</p>
-            <h1 class="hero-title">
-              Thinking aloud in<br />
-              <span id="hero-word" class="word-swap">prose</span>.
-            </h1>
-            <p class="hero-sub">
-              Move your pointer across the canvas, switch between three live generative worlds above, or trigger an ambient chord below. Physics, philosophy, fiction, and sound — sharing one room.
-            </p>
-            <div class="hero-ctas">
-              <a href="#writing" class="btn-primary">Explore Writing <span aria-hidden="true">↓</span></a>
-              <a href="#studio" class="btn-ghost">Open Interactive Studio</a>
-            </div>
-          </div>
-
-          <div class="hero-bottom">
-            <span id="mode-caption">Harmonics — standing waves that bend toward your pointer and pulse with audio.</span>
-            <span class="mono-stat">4 published · 9 books · live audio</span>
-          </div>
+        <div class="room-tabs" role="tablist">
+          <button type="button" class="room-tab active" data-go="home" role="tab">Home</button>
+          <button type="button" class="room-tab" data-go="desk" role="tab">Desk</button>
+          <button type="button" class="room-tab" data-go="guru" role="tab">Guru</button>
+          <button type="button" class="room-tab" data-go="writing" role="tab">Writing</button>
+          <button type="button" class="room-tab" data-go="reading" role="tab">Shelf</button>
         </div>
-      </div>
-    </section>
 
-    <!-- Kinetic marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Metaphysics</span><span class="marquee-sep">◆</span>
-        <span>Physics &amp; Maths</span><span class="marquee-sep">◆</span>
-        <span>Harmonics &amp; Sound</span><span class="marquee-sep">◆</span>
-        <span>Short Fiction</span><span class="marquee-sep">◆</span>
-        <span>Pre-Socratics to Postmodernism</span><span class="marquee-sep">◆</span>
-        <span>Bareilly, IN</span><span class="marquee-sep">◆</span>
-        <span>Metaphysics</span><span class="marquee-sep">◆</span>
-        <span>Physics &amp; Maths</span><span class="marquee-sep">◆</span>
-        <span>Harmonics &amp; Sound</span><span class="marquee-sep">◆</span>
-        <span>Short Fiction</span><span class="marquee-sep">◆</span>
-        <span>Pre-Socratics to Postmodernism</span><span class="marquee-sep">◆</span>
-        <span>Bareilly, IN</span><span class="marquee-sep">◆</span>
-      </div>
+        <div class="nav-right">
+          <span class="clock-pill" title="Current time in Bareilly, India">
+            <span class="pulse-dot"></span>
+            <span id="nav-clock">--:-- IST</span>
+          </span>
+
+          <button id="nav-sound-btn" type="button" class="pill-btn" aria-pressed="false" title="Toggle ambient chord & rain">
+            <span id="eq-bars" class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="nav-sound-label">Sound</span>
+          </button>
+
+          <button id="cmd-open-btn" type="button" class="pill-btn" title="Open command palette (Cmd/Ctrl + K)">
+            <span>⌘</span>
+            <span class="kbd-hint">K</span>
+          </button>
+        </div>
+      </nav>
     </div>
 
-    <!-- Interactive Studio Bento -->
-    <section id="studio" class="section">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow" style="margin-bottom:8px;">Interactive Studio</p>
-            <h2 class="section-title">Four living modules</h2>
+    <main class="shell">
+      <!-- ==================== ROOM 1: HOME ==================== -->
+      <section id="room-home" class="room active" aria-label="Home Atrium">
+        <div class="gcard home-hero">
+          <div class="hero-top-row">
+            <button id="guru-pulse-btn" type="button" class="guru-pulse-pill" title="Open Guru">
+              <span class="pulse-dot" style="background:var(--accent-1);"></span>
+              <span id="guru-pulse-text" class="guru-pulse-text">Loading today’s quiet nudge…</span>
+              <span style="color:var(--accent-1); font-family:var(--font-mono); font-size:11px;">Guru →</span>
+            </button>
+
+            <div class="atmo-switcher" role="group" aria-label="Desk lighting atmosphere">
+              <button type="button" class="atmo-btn active" data-atmo="midnight">Lamp</button>
+              <button type="button" class="atmo-btn" data-atmo="dusk">Dusk</button>
+              <button type="button" class="atmo-btn" data-atmo="monsoon">Rain</button>
+              <button type="button" class="atmo-btn" data-atmo="morning">Paper</button>
+            </div>
           </div>
-          <p class="section-note">
-            Every surface tracks your cursor, reacts in real time, and runs with zero external audio or video files.
-          </p>
+
+          <div>
+            <p class="eyebrow" style="margin-bottom:14px;">Bareilly, UP · Personal Sanctuary · Demo (Live Site Untouched)</p>
+            <h1 class="home-title">
+              <span id="greeting-line">Still up,</span> Lakshya.<br />
+              A home for <span id="hero-word" class="word-swap">deep focus</span>.
+            </h1>
+            <p class="home-sub">
+              One quiet room for your JEE 2028 desk, a warm-but-sensible personal Guru that reads your real progress, your essays and short stories, your bookshelf, and late-night sound. Nothing here is a product — it’s built just for one desk.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;">
+              <button type="button" class="btn-primary" data-go="desk">Sit at the Desk →</button>
+              <button type="button" class="btn-ghost" data-go="guru">Talk to Guru</button>
+              <button id="rain-quick-btn" type="button" class="btn-ghost">Rain: Off</button>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-cell">
+              <span id="home-jee-days" class="metric-val">—</span>
+              <span class="metric-lbl">days to JEE 2028</span>
+            </div>
+            <div class="metric-cell">
+              <span id="home-today-hrs" class="metric-val">0.0h</span>
+              <span class="metric-lbl">logged today</span>
+            </div>
+            <div class="metric-cell">
+              <span id="home-syllabus-pct" class="metric-val">—%</span>
+              <span class="metric-lbl">PCM depth score</span>
+            </div>
+            <div class="metric-cell">
+              <span id="home-streak" class="metric-val">1d</span>
+              <span class="metric-lbl">quiet desk streak</span>
+            </div>
+          </div>
         </div>
 
-        <div class="bento-grid">
-          <!-- Ambient chord synth -->
-          <div class="spot-card bento-card span-7 reveal">
-            <div class="bento-top">
-              <div>
-                <p class="bento-kicker">01 · Sound &amp; Resonance</p>
-                <h3 class="bento-title">Ambient Chord Pad</h3>
-                <p class="bento-desc">Tap a chord to play a warm Web Audio pad and animate the hero waves above.</p>
-              </div>
-              <button id="audio-stop-btn" type="button" class="mini-btn">Mute</button>
-            </div>
-
-            <div class="chord-grid">
-              <button type="button" class="chord-btn" data-chord="Cmaj9">
-                <span class="chord-name">Cmaj9</span>
-                <span class="chord-mood">Open</span>
-              </button>
-              <button type="button" class="chord-btn" data-chord="Am9">
-                <span class="chord-name">Am9</span>
-                <span class="chord-mood">Wistful</span>
-              </button>
-              <button type="button" class="chord-btn" data-chord="Fmaj7">
-                <span class="chord-name">Fmaj7</span>
-                <span class="chord-mood">Warm</span>
-              </button>
-              <button type="button" class="chord-btn" data-chord="G13">
-                <span class="chord-name">G13</span>
-                <span class="chord-mood">Drift</span>
-              </button>
-            </div>
-
-            <div class="scope-box">
-              <canvas id="scope-canvas" aria-label="Live waveform visualizer"></canvas>
-              <div class="scope-meta">
-                <strong id="chord-status">Idle</strong>
-                <span id="chord-hz">0 Hz</span>
-              </div>
-            </div>
+        <!-- Kinetic ticker -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>Physics &amp; Mechanics</span><span style="color:var(--accent-1);">◆</span>
+            <span>Organic &amp; Bonding</span><span style="color:var(--accent-1);">◆</span>
+            <span>Calculus &amp; Vectors</span><span style="color:var(--accent-1);">◆</span>
+            <span>Metaphysics</span><span style="color:var(--accent-1);">◆</span>
+            <span>Harmonics &amp; Rain</span><span style="color:var(--accent-1);">◆</span>
+            <span>Short Fiction</span><span style="color:var(--accent-1);">◆</span>
+            <span>Saint Augustine</span><span style="color:var(--accent-1);">◆</span>
+            <span>Bareilly, IN</span><span style="color:var(--accent-1);">◆</span>
+            <span>Physics &amp; Mechanics</span><span style="color:var(--accent-1);">◆</span>
+            <span>Organic &amp; Bonding</span><span style="color:var(--accent-1);">◆</span>
+            <span>Calculus &amp; Vectors</span><span style="color:var(--accent-1);">◆</span>
+            <span>Metaphysics</span><span style="color:var(--accent-1);">◆</span>
+            <span>Harmonics &amp; Rain</span><span style="color:var(--accent-1);">◆</span>
+            <span>Short Fiction</span><span style="color:var(--accent-1);">◆</span>
+            <span>Saint Augustine</span><span style="color:var(--accent-1);">◆</span>
+            <span>Bareilly, IN</span><span style="color:var(--accent-1);">◆</span>
           </div>
+        </div>
 
-          <!-- Focus sprint timer -->
-          <div class="spot-card bento-card span-5 reveal">
-            <div class="bento-top">
-              <div>
-                <p class="bento-kicker">02 · Late-Night Desk</p>
-                <h3 class="bento-title">Focus Sprint</h3>
-              </div>
-              <span id="live-date" class="tag-chip">Bareilly</span>
-            </div>
-
-            <div class="timer-row">
-              <div class="ring-wrap">
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="52" stroke="var(--border)" stroke-width="6" fill="none" />
-                  <circle id="timer-ring" cx="60" cy="60" r="52" stroke="var(--primary)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s ease;" />
-                </svg>
-                <div class="ring-center">
-                  <span id="timer-display" class="timer-val">25:00</span>
-                  <span id="timer-label" class="timer-lbl">Ready</span>
-                </div>
-              </div>
-
-              <div class="timer-controls">
-                <div class="preset-row">
-                  <button type="button" class="mini-btn preset-btn" data-mins="25">25m</button>
-                  <button type="button" class="mini-btn preset-btn" data-mins="45">45m</button>
-                  <button type="button" class="mini-btn preset-btn" data-mins="5">5m</button>
-                </div>
-                <button id="timer-toggle" type="button" class="btn-primary" style="padding:9px 18px; font-size:13px; justify-content:center;">Start Session</button>
-                <button id="timer-reset" type="button" class="mini-btn" style="text-align:center;">Reset</button>
-              </div>
-            </div>
-
-            <div class="card-foot">
-              <span>JEE 2028 countdown</span>
-              <strong id="jee-countdown">— days</strong>
-            </div>
-          </div>
-
-          <!-- Philosophy compass -->
-          <div class="spot-card bento-card span-8 reveal">
-            <div class="bento-top">
-              <div>
-                <p class="bento-kicker">03 · Philosophy Compass</p>
-                <h3 class="bento-title">Lineage on your bookshelf</h3>
-              </div>
-              <span class="tag-chip">Click any thinker</span>
-            </div>
-
-            <div class="svg-scroll">
-              <svg id="compass-svg" viewBox="0 0 640 165" role="img" aria-label="Interactive timeline of philosophers">
-                <line x1="56" y1="82" x2="584" y2="82" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 6" />
-                <g id="compass-nodes"></g>
-              </svg>
-            </div>
-
-            <div class="thinker-box">
-              <div>
-                <div>
-                  <span id="thinker-name" class="thinker-name">Saint Augustine</span>
-                  <span id="thinker-era" class="thinker-era">354–430 AD</span>
-                </div>
-                <p id="thinker-question" class="thinker-q">Dialogues with Reason on God, the soul, falsity, and eternal truth.</p>
-              </div>
-              <span id="thinker-shelf" class="tag-chip">Shelf: Finished</span>
-            </div>
-          </div>
-
-          <!-- Shelf pulse -->
-          <div class="spot-card bento-card span-4 reveal">
+        <!-- 4 room portals -->
+        <div class="portal-grid">
+          <button type="button" class="gcard portal-card tilt-card" data-go="desk">
             <div>
-              <p class="bento-kicker">04 · Reading Pulse</p>
-              <h3 class="bento-title">Shelf Snapshot</h3>
+              <span class="chip chip-accent">Room 01 · JEE 2028</span>
+              <h3>The Study Desk</h3>
+              <p>Living focus timer tied to your real PCM chapters, Today’s Plan, depth-based Syllabus Radar, and mock test trend.</p>
             </div>
+            <div class="portal-foot">
+              <span id="portal-desk-meta">25 chapters tracked</span>
+              <span>Enter Desk →</span>
+            </div>
+          </button>
 
-            <div style="display:flex; justify-content:center;">
-              <div class="ring-wrap">
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="46" stroke="var(--border)" stroke-width="10" fill="none" />
-                  <circle cx="60" cy="60" r="46" stroke="var(--primary)" stroke-width="10" fill="none" stroke-dasharray="32.1 256.9" stroke-dashoffset="0" />
-                  <circle cx="60" cy="60" r="46" stroke="var(--sage)" stroke-width="10" fill="none" stroke-dasharray="96.3 192.7" stroke-dashoffset="-34.1" />
-                  <circle cx="60" cy="60" r="46" stroke="var(--accent)" stroke-width="10" fill="none" stroke-dasharray="154.5 134.5" stroke-dashoffset="-132.4" />
-                </svg>
-                <div class="ring-center">
-                  <span style="font-family:var(--font-serif); font-size:38px; line-height:1;">9</span>
-                  <span class="timer-lbl">books</span>
-                </div>
+          <button type="button" class="gcard portal-card tilt-card" data-go="guru">
+            <div>
+              <span class="chip" style="color:var(--accent-2); border-color:color-mix(in srgb,var(--accent-2) 38%,transparent);">Room 02 · Mentor</span>
+              <h3>Personal Guru</h3>
+              <p>Warm, sensible, never a yes-man. Reads your live hours, weak high-weightage chapters, and mocks — and ends with one tiny action.</p>
+            </div>
+            <div class="portal-foot" style="color:var(--accent-2);">
+              <span>5 modes · optional Gemini key</span>
+              <span>Open Guru →</span>
+            </div>
+          </button>
+
+          <button type="button" class="gcard portal-card tilt-card" data-go="writing">
+            <div>
+              <span class="chip" style="color:var(--rose); border-color:color-mix(in srgb,var(--rose) 38%,transparent);">Room 03 · Archive</span>
+              <h3>Essays &amp; Stories</h3>
+              <p>Your published short stories and philosophical notes with instant search, filters, 3D hover cards, and a calm slide-over reader.</p>
+            </div>
+            <div class="portal-foot" style="color:var(--rose);">
+              <span>4 published pieces</span>
+              <span>Read Archive →</span>
+            </div>
+          </button>
+
+          <button type="button" class="gcard portal-card tilt-card" data-go="reading">
+            <div>
+              <span class="chip" style="color:var(--sage); border-color:color-mix(in srgb,var(--sage) 38%,transparent);">Room 04 · Music &amp; Books</span>
+              <h3>Shelf &amp; Sound Room</h3>
+              <p>All 9 books on your shelf, an interactive Philosophy Compass timeline, and a mixable ambient chord &amp; rain sound deck.</p>
+            </div>
+            <div class="portal-foot" style="color:var(--sage);">
+              <span>9 books · 5 chords · live rain</span>
+              <span>Enter Room →</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Visual world toggle bar -->
+        <div class="gcard home-visual-bar">
+          <span style="font-size:12.5px; color:var(--muted);">Background visual field</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="mini-btn bg-mode-btn active" data-bgmode="harmonics">Harmonics</button>
+            <button type="button" class="mini-btn bg-mode-btn" data-bgmode="constellation">Constellation</button>
+            <button type="button" class="mini-btn bg-mode-btn" data-bgmode="orbits">Orbits</button>
+            <button type="button" class="mini-btn" id="bg-rain-btn">Rain Glass</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROOM 2: DESK (JEE 2028) ==================== -->
+      <section id="room-desk" class="room" aria-label="JEE 2028 Study Desk">
+        <div class="room-head">
+          <div>
+            <p class="eyebrow">Room 01 · Personal JEE 2028 Desk</p>
+            <h2 class="room-title">Focus, depth &amp; balance.</h2>
+          </div>
+          <p class="room-sub">Every timer session and chapter stage you update feeds your Guru live and saves in your browser.</p>
+        </div>
+
+        <div class="desk-grid">
+          <!-- Focus Timer with Breathing Aura -->
+          <div class="gcard desk-card d-span-7">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <p class="eyebrow">Active Focus Ring</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Living Timer</h3>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="mini-btn tmode-btn active" data-tmode="pomodoro">Pomodoro</button>
+                <button type="button" class="mini-btn tmode-btn" data-tmode="stopwatch">Stopwatch</button>
               </div>
             </div>
 
-            <div class="legend">
-              <div class="legend-row"><span class="legend-label"><span class="dot" style="background:var(--primary);"></span>Reading Now</span><strong class="mono-stat">1</strong></div>
-              <div class="legend-row"><span class="legend-label"><span class="dot" style="background:var(--sage);"></span>Finished</span><strong class="mono-stat">3</strong></div>
-              <div class="legend-row"><span class="legend-label"><span class="dot" style="background:var(--accent);"></span>Want to Read</span><strong class="mono-stat">5</strong></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <label for="chapter-select" class="mono" style="font-size:11px; color:var(--subtle);">Tag chapter:</label>
+              <select id="chapter-select" class="select-pill" style="flex:1; min-width:200px;"></select>
+            </div>
+
+            <div class="timer-stage">
+              <div id="aura-ring" class="aura-ring">
+                <div class="aura-glow"></div>
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                  <circle cx="110" cy="110" r="96" stroke="var(--border)" stroke-width="5" fill="none" />
+                  <circle id="timer-arc" cx="110" cy="110" r="96" stroke="var(--accent-1)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.5s ease;" />
+                </svg>
+                <div class="timer-center">
+                  <span id="timer-display" class="timer-big">25:00</span>
+                  <span id="timer-active-chap" class="timer-chapter">Laws of Motion</span>
+                  <span id="timer-state" class="timer-state">READY</span>
+                </div>
+              </div>
+
+              <div id="preset-bar" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+                <button type="button" class="mini-btn preset-btn active" data-mins="25">25m</button>
+                <button type="button" class="mini-btn preset-btn" data-mins="50">50m</button>
+                <button type="button" class="mini-btn preset-btn" data-mins="10">10m Break</button>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <button id="timer-start-btn" type="button" class="btn-primary">Start Focus</button>
+                <button id="timer-log-btn" type="button" class="btn-ghost">Finish &amp; Log</button>
+                <button id="timer-quit-btn" type="button" class="mini-btn" style="padding:10px 14px;">Stop Early</button>
+              </div>
+            </div>
+
+            <div id="quit-box" class="quit-box">
+              <div style="margin-bottom:8px;"><strong>Quick honest check-in</strong> — no guilt. What broke the session?</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="mini-btn quit-reason" data-reason="Got distracted">Distracted</button>
+                <button type="button" class="mini-btn quit-reason" data-reason="Stuck on a concept">Stuck on concept</button>
+                <button type="button" class="mini-btn quit-reason" data-reason="Low energy / tired">Tired</button>
+                <button type="button" class="mini-btn quit-reason" data-reason="Just testing">Skip</button>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Dynamic writing archive -->
-    <section id="writing" class="section section-bordered">
-      <div class="shell">
-        <div class="section-head reveal">
+          <!-- Today's Plan -->
+          <div class="gcard desk-card d-span-5">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <p class="eyebrow">Today’s Plan</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:28px;">3–5 calm blocks</h3>
+              </div>
+              <span id="plan-count" class="chip">0/4 done</span>
+            </div>
+
+            <div id="plan-list" class="plan-list"></div>
+
+            <form id="plan-form" class="plan-form">
+              <input id="plan-input" class="text-input" type="text" placeholder="Add a micro-task…" required />
+              <select id="plan-chap" class="select-pill" aria-label="Task chapter" style="max-width:150px;"></select>
+              <button type="submit" class="mini-btn active">Add</button>
+            </form>
+          </div>
+
+          <!-- Subject Balance & Readiness -->
+          <div class="gcard desk-card d-span-5">
+            <div>
+              <p class="eyebrow">Subject Balance</p>
+              <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Where your hours go</h3>
+            </div>
+            <div id="balance-bars" class="balance-bars"></div>
+            <div style="padding-top:12px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted);" id="balance-insight">
+              Calculating highest-leverage chapter…
+            </div>
+          </div>
+
+          <!-- Mock Test Trend -->
+          <div class="gcard desk-card d-span-7">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <p class="eyebrow">Mock Trajectory</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Post-mortem sparkline</h3>
+              </div>
+              <span id="mock-latest-chip" class="chip chip-accent">Latest: —</span>
+            </div>
+
+            <div style="width:100%; overflow-x:auto;">
+              <svg id="mock-svg" viewBox="0 0 540 138" style="width:100%; min-width:320px; height:auto; display:block;" role="img" aria-label="Mock test score trend"></svg>
+            </div>
+
+            <form id="mock-form" class="plan-form">
+              <input id="mock-label" class="text-input" type="text" placeholder="Test name (e.g. Test 05)" style="max-width:150px;" required />
+              <input id="mock-score" class="text-input" type="number" min="0" max="300" placeholder="Score /300" style="max-width:110px;" required />
+              <input id="mock-gap" class="text-input" type="text" placeholder="Main gap (e.g. Torque)" required />
+              <button type="submit" class="mini-btn active">Log</button>
+            </form>
+          </div>
+
+          <!-- Depth-Based Syllabus Radar -->
+          <div class="gcard desk-card d-span-12">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+              <div>
+                <p class="eyebrow">Syllabus Radar</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:32px;">Depth, not just checkboxes</h3>
+                <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Click any chapter stage to cycle: <span class="mono">Not Started → Theory → PYQs → Strong</span>.</p>
+              </div>
+              <div class="filter-strip" role="group" aria-label="Filter syllabus">
+                <button type="button" class="mini-btn sfilter-btn active" data-sfilter="all">All</button>
+                <button type="button" class="mini-btn sfilter-btn" data-sfilter="Physics">Physics</button>
+                <button type="button" class="mini-btn sfilter-btn" data-sfilter="Chemistry">Chemistry</button>
+                <button type="button" class="mini-btn sfilter-btn" data-sfilter="Maths">Maths</button>
+                <button type="button" class="mini-btn sfilter-btn" data-sfilter="priority">Needs PYQs</button>
+              </div>
+            </div>
+
+            <div id="syllabus-grid" class="syllabus-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROOM 3: GURU ==================== -->
+      <section id="room-guru" class="room" aria-label="Personal 1-to-1 Guru">
+        <div class="room-head">
           <div>
-            <p class="eyebrow" style="margin-bottom:8px;">Writing Archive</p>
-            <h2 class="section-title">Selected essays &amp; stories</h2>
+            <p class="eyebrow">Room 02 · Warm, Sensible, Never a Yes-Man</p>
+            <h2 class="room-title">Your personal Guru.</h2>
           </div>
-          <p class="section-note">Tap any card to open the slide-over reader drawer with font controls and progress tracking.</p>
+          <p class="room-sub">Grounded in your live timer, syllabus depth, skipped subjects, and mock history. Ends every reply with one doable next step.</p>
         </div>
 
-        <div class="toolbar reveal">
-          <div class="filter-strip" role="group" aria-label="Filter writing">
-            <button type="button" class="filter-btn wfilter-btn active" data-wfilter="all">All (4)</button>
-            <button type="button" class="filter-btn wfilter-btn" data-wfilter="short-story">Short Stories</button>
-            <button type="button" class="filter-btn wfilter-btn" data-wfilter="philosophy">Philosophy</button>
-            <button type="button" class="filter-btn wfilter-btn" data-wfilter="poem">Poems</button>
+        <div class="guru-layout">
+          <!-- Left: Live Context Snapshot + Optional BYOK -->
+          <div class="gcard guru-side">
+            <div>
+              <p class="eyebrow" style="margin-bottom:8px;">What Guru Sees Right Now</p>
+              <pre id="guru-snapshot" class="snapshot-pre">{}</pre>
+            </div>
+
+            <div style="padding-top:14px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="eyebrow">Brain Mode</span>
+                <span id="guru-engine-badge" class="chip">Local Engine</span>
+              </div>
+              <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.5;">
+                Works instantly offline using your live data. Optionally paste your own Gemini API key (kept strictly inside your browser’s <span class="mono">localStorage</span>) for freeform AI replies.
+              </p>
+              <input id="byok-input" type="password" class="text-input" placeholder="Optional Gemini API key (AIza…)" autocomplete="off" />
+              <div style="display:flex; gap:6px;">
+                <button id="byok-save" type="button" class="mini-btn active" style="flex:1;">Save Key</button>
+                <button id="byok-clear" type="button" class="mini-btn">Clear</button>
+              </div>
+            </div>
           </div>
-          <div class="search-sort">
-            <input id="writing-search" class="input-pill search-input" type="search" placeholder="Search pieces…" aria-label="Search writing" />
-            <select id="writing-sort" class="input-pill" aria-label="Sort writing">
+
+          <!-- Right: Chat sanctuary -->
+          <div class="gcard guru-chat-card">
+            <div class="guru-chat-head">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="guru-avatar">G</span>
+                <div>
+                  <div class="serif" style="font-size:23px; line-height:1.1;">Guru · Desk Companion</div>
+                  <div class="mono" style="font-size:11px; color:var(--subtle);" id="guru-subtitle">Mode: Plan My Day · Reads live PCM state</div>
+                </div>
+              </div>
+              <button id="guru-clear-chat" type="button" class="mini-btn">New thread</button>
+            </div>
+
+            <div class="mode-pills" role="group" aria-label="Guru mode">
+              <button type="button" class="mini-btn gmode-btn active" data-gmode="plan">Plan My Day</button>
+              <button type="button" class="mini-btn gmode-btn" data-gmode="doubt">Ask a Doubt</button>
+              <button type="button" class="mini-btn gmode-btn" data-gmode="mock">Mock Post-Mortem</button>
+              <button type="button" class="mini-btn gmode-btn" data-gmode="sos">SOS / Low Mood</button>
+              <button type="button" class="mini-btn gmode-btn" data-gmode="night">Night Check-in</button>
+            </div>
+
+            <div id="chat-stream" class="chat-stream"></div>
+
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" type="text" class="text-input" placeholder="Ask honestly — e.g. ‘I feel like skipping Rotational Motion’…" required />
+              <button type="submit" class="btn-primary" style="padding:10px 18px;">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ROOM 4: WRITING ==================== -->
+      <section id="room-writing" class="room" aria-label="Writing Archive">
+        <div class="room-head">
+          <div>
+            <p class="eyebrow">Room 03 · Published Archive</p>
+            <h2 class="room-title">Essays &amp; short stories.</h2>
+          </div>
+          <p class="room-sub">Your 4 live pieces from <span class="mono">MY-SITE</span>. Click any card for the slide-over reader drawer.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-strip" role="group" aria-label="Filter writing">
+            <button type="button" class="mini-btn wfilter-btn active" data-wfilter="all">All (4)</button>
+            <button type="button" class="mini-btn wfilter-btn" data-wfilter="short-story">Short Stories</button>
+            <button type="button" class="mini-btn wfilter-btn" data-wfilter="philosophy">Philosophy</button>
+            <button type="button" class="mini-btn wfilter-btn" data-wfilter="poem">Poems</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="writing-search" type="search" class="text-input" placeholder="Search pieces…" style="min-width:150px; width:190px;" />
+            <select id="writing-sort" class="select-pill" aria-label="Sort writing">
               <option value="newest">Newest</option>
               <option value="shortest">Shortest</option>
               <option value="longest">Longest</option>
@@ -295,91 +429,150 @@
         </div>
 
         <div id="writing-grid" class="writing-grid"></div>
-        <div id="writing-empty" class="spot-card empty-state">
-          No published pieces match that filter yet — new poems or essays published later slot straight in here.
+        <div id="writing-empty" class="gcard" style="display:none; padding:42px; text-align:center; color:var(--muted); font-size:14px;">
+          No published pieces match that filter yet — new poems you publish from Obsidian land right here.
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tactile reading room -->
-    <section id="reading" class="section section-bordered">
-      <div class="shell">
-        <div class="section-head reveal">
+      <!-- ==================== ROOM 5: SHELF & SOUND ==================== -->
+      <section id="room-reading" class="room" aria-label="Reading Shelf, Philosophy Compass, and Sound Room">
+        <div class="room-head">
           <div>
-            <p class="eyebrow" style="margin-bottom:8px;">Reading Room</p>
-            <h2 class="section-title">The current shelf</h2>
+            <p class="eyebrow">Room 04 · Music, Philosophy &amp; Books</p>
+            <h2 class="room-title">Late-night companions.</h2>
           </div>
+          <p class="room-sub">Mix warm chords with monsoon rain, trace your thinkers, and browse your 9-book shelf.</p>
+        </div>
+
+        <div class="rs-grid">
+          <!-- Sound Deck -->
+          <div class="gcard desk-card" style="grid-column:span 12;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <p class="eyebrow">Procedural Sound Deck · Zero External Audio</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Chords &amp; Monsoon Rain</h3>
+              </div>
+              <button id="sound-mute-all" type="button" class="mini-btn">Mute All</button>
+            </div>
+
+            <div class="chord-grid" id="chord-grid"></div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; align-items:center;">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <label class="mixer-row">
+                  <span>Chord warmth</span>
+                  <input id="chord-vol" type="range" min="0" max="100" value="55" />
+                </label>
+                <label class="mixer-row">
+                  <span>Window rain</span>
+                  <input id="rain-vol" type="range" min="0" max="100" value="0" />
+                </label>
+              </div>
+              <div class="scope-box">
+                <canvas id="scope-canvas" aria-label="Audio waveform"></canvas>
+                <span id="scope-status" class="mono" style="font-size:11px; color:var(--muted); width:62px; text-align:right; flex-shrink:0;">Idle</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Philosophy Compass -->
+          <div class="gcard desk-card" style="grid-column:span 12;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <p class="eyebrow">Philosophy Compass</p>
+                <h3 class="serif" style="margin:4px 0 0; font-size:28px;">Lineage on your shelf</h3>
+              </div>
+              <span class="chip">Click any thinker</span>
+            </div>
+            <div style="width:100%; overflow-x:auto;">
+              <svg id="compass-svg" viewBox="0 0 640 164" style="width:100%; min-width:480px; height:auto; display:block;" role="img" aria-label="Interactive philosophy timeline">
+                <line x1="56" y1="82" x2="584" y2="82" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 6" />
+                <g id="compass-nodes"></g>
+              </svg>
+            </div>
+            <div style="padding:14px 18px; border-radius:16px; border:1px solid var(--border); background:color-mix(in srgb,var(--bg) 52%,transparent); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <span id="thinker-name" class="serif" style="font-size:22px; margin-right:8px;"></span>
+                <span id="thinker-era" class="chip chip-accent"></span>
+                <p id="thinker-question" style="margin:6px 0 0; font-size:13.5px; color:var(--muted);"></p>
+              </div>
+              <span id="thinker-shelf" class="chip"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="serif" style="font-size:28px;">The 9-book shelf</div>
           <div class="filter-strip" role="group" aria-label="Filter books">
-            <button type="button" class="filter-btn bfilter-btn active" data-bfilter="all">All</button>
-            <button type="button" class="filter-btn bfilter-btn" data-bfilter="reading-now">Reading Now</button>
-            <button type="button" class="filter-btn bfilter-btn" data-bfilter="finished">Finished</button>
-            <button type="button" class="filter-btn bfilter-btn" data-bfilter="want-to-read">Want to Read</button>
+            <button type="button" class="mini-btn bfilter-btn active" data-bfilter="all">All (9)</button>
+            <button type="button" class="mini-btn bfilter-btn" data-bfilter="reading-now">Reading Now (1)</button>
+            <button type="button" class="mini-btn bfilter-btn" data-bfilter="finished">Finished (3)</button>
+            <button type="button" class="mini-btn bfilter-btn" data-bfilter="want-to-read">Want to Read (5)</button>
           </div>
         </div>
 
-        <div id="book-grid" class="book-grid reveal"></div>
-      </div>
-    </section>
+        <div id="book-grid" class="book-grid"></div>
+      </section>
 
-    <!-- About / sandbox status -->
-    <section id="about" class="section section-bordered">
-      <div class="shell">
-        <div class="spot-card colophon reveal">
-          <div>
-            <p class="eyebrow" style="margin-bottom:10px;">About This Temporary Demo</p>
-            <h2 class="section-title" style="margin-bottom:14px;">Same voice, dressed in motion.</h2>
-            <p class="bento-desc" style="font-size:15px; line-height:1.68;">
-              This is an isolated sandbox built strictly to show what a dynamic, aesthetic personal site can feel like. It reuses your 4 already-published pieces and 9 books, while leaving <strong style="color:var(--fg);">luckygt69/MY-SITE</strong> and your Obsidian vault completely untouched. Delete this repo whenever you’re done exploring.
-            </p>
-          </div>
-          <div class="status-list">
-            <div class="status-row"><span>Original live site</span><strong style="color:var(--sage);">Untouched</strong></div>
-            <div class="status-row"><span>Repository</span><strong>luckygt69/dynamic-site-demo</strong></div>
-            <div class="status-row"><span>Safe to delete?</span><strong>Yes, 100% isolated</strong></div>
-          </div>
+      <footer class="site-footer">
+        <span>© 2026 Lakshya Gupta · Temporary Personal Home Demo · <a href="https://my-site-thinkers7.vercel.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-1);">Live MY-SITE unchanged ↗</a></span>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <button id="reset-demo-btn" type="button" class="mini-btn">Reset local data</button>
+          <span class="mono">⌘K to jump</span>
         </div>
-      </div>
-    </section>
-  </main>
+      </footer>
+    </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 Lakshya Gupta · Temporary Concept Demo</span>
-      <div class="footer-links">
-        <a href="https://my-site-thinkers7.vercel.app" target="_blank" rel="noopener noreferrer">Current live site ↗</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
+  <!-- Mobile bottom dock -->
+  <nav class="mobile-dock" aria-label="Quick room switch">
+    <button type="button" class="dock-btn active" data-go="home">Home</button>
+    <button type="button" class="dock-btn" data-go="desk">Desk</button>
+    <button type="button" class="dock-btn" data-go="guru">Guru</button>
+    <button type="button" class="dock-btn" data-go="writing">Write</button>
+    <button type="button" class="dock-btn" data-go="reading">Shelf</button>
+  </nav>
 
-  <!-- Slide-over reader drawer -->
-  <div id="reader-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <!-- Slide-over writing reader drawer -->
+  <div id="reader-backdrop" class="backdrop drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer-panel">
       <div class="drawer-head">
         <div id="drawer-progress" class="drawer-progress"></div>
-        <span id="drawer-meta" class="drawer-meta"></span>
-        <div class="drawer-controls">
-          <button id="font-dec" type="button" class="mini-btn" aria-label="Decrease font size">A−</button>
-          <button id="font-inc" type="button" class="mini-btn" aria-label="Increase font size">A+</button>
+        <span id="drawer-meta" class="mono" style="font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <button id="font-dec" type="button" class="mini-btn">A−</button>
+          <button id="font-inc" type="button" class="mini-btn">A+</button>
           <button id="drawer-close" type="button" class="mini-btn">Close</button>
         </div>
       </div>
       <div id="drawer-scroll" class="drawer-scroll">
-        <h2 id="drawer-title" class="drawer-title"></h2>
-        <p id="drawer-summary" class="drawer-summary"></p>
+        <h2 id="drawer-title" class="serif" style="margin:0 0 12px; font-size:clamp(30px,5vw,42px); line-height:1.08;"></h2>
+        <p id="drawer-summary" style="margin:0 0 22px; padding-bottom:20px; border-bottom:1px solid var(--border); font-size:14.5px; font-style:italic; color:var(--muted);"></p>
         <div id="drawer-body" class="drawer-body"></div>
-        <div class="drawer-live-link">
-          Excerpt preview — <a id="drawer-url" href="https://my-site-thinkers7.vercel.app/writing.html" target="_blank" rel="noopener noreferrer">Read full piece on the live site ↗</a>
+        <div style="margin-top:26px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--muted);">
+          Excerpt preview — <a id="drawer-url" href="https://my-site-thinkers7.vercel.app/writing.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-1); text-decoration:underline;">Read full piece on live site ↗</a>
         </div>
       </div>
       <div class="drawer-foot">
-        <button id="drawer-prev" type="button" class="mini-btn">← Previous</button>
-        <span id="drawer-index" class="mono-stat" style="color:var(--muted);">1 / 4</span>
+        <button id="drawer-prev" type="button" class="mini-btn">← Prev</button>
+        <span id="drawer-index" class="mono" style="font-size:12px; color:var(--muted);">1 / 4</span>
         <button id="drawer-next" type="button" class="mini-btn">Next →</button>
       </div>
     </div>
   </div>
 
+  <!-- Cmd/Ctrl+K Command Palette -->
+  <div id="cmd-backdrop" class="backdrop cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-box">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to room, switch lighting, start timer, open essay…" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
